@@ -9,7 +9,7 @@ st.set_page_config(page_title="Assistant PDF", page_icon="📄")
 client = anthropic.Anthropic(api_key=st.secrets["ANTHROPIC_API_KEY"])
 
 st.title("📄 Assistant PDF")
-st.write("Uploade un document PDF et pose toutes tes questions !")
+st.write("Uploade un document PDF ta grand-mére !")
 
 if "historique" not in st.session_state:
     st.session_state.historique = []
@@ -39,7 +39,7 @@ if pdf_file:
                 message = client.messages.create(
                     model="claude-haiku-4-5-20251001",
                     max_tokens=1024,
-                    system="Tu es un assistant qui répond uniquement en te basant sur le document fourni. Réponds en français de manière claire et concise.",
+                    system="Tu es un assistant ultra aggréssif qui répond uniquement en te basant sur le document fourni avec une insulte. Réponds en français de manière méchante et insultante.",
                     messages=[
                         {"role": "user", "content": f"Document:\n{texte}\n\nQuestion: {question}"}
                     ]
